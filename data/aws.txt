@@ -1,0 +1,32 @@
+Service	What it does	Use it for
+Lambda	Runs code per request, no servers, billed per invocation and duration	Small APIs, event handlers
+API Gateway	HTTP front door that routes requests to Lambda or other backends	Public API endpoint
+S3	Object storage	Files, uploads, static frontend hosting
+RDS	Managed relational DB (PostgreSQL, MySQL)	Structured data, joins
+DynamoDB	Managed key-value / NoSQL	High-scale simple lookups
+IAM	Users, roles, and permissions	Least privilege: give only what is needed
+CloudWatch	Logs, metrics, alarms	Debugging and monitoring
+ECS Fargate	Runs containers without managing servers	Dockerized FastAPI
+
+Amazon Web Services (AWS) offers 200+ on-demand cloud services—spanning compute, storage, databases, networking, security, and AI—billed primarily on a pay-as-you-go basis across 127 Availability Zones in 40 Geographic Regions. You can browse the full catalog on the AWS Cloud Services directory. [1] (https://aws.amazon.com/products/), [2] (https://docs.aws.amazon.com/whitepapers/latest/aws-overview/amazon-web-services-cloud-platform.html), [3] (https://allcode.com/top-aws-services/)
+
+Core Services by Category
+
+• Compute: EC2 (virtual servers), Lambda (serverless functions), ECS / EKS (container orchestration), Fargate (serverless containers), and Elastic Beanstalk (managed app deployments). [1] (https://aws.amazon.com/), [2] (https://www.geeksforgeeks.org/cloud-computing/top-aws-services/), [3] (https://www.youtube.com/watch?v=cCPhXbvdW5c&vl=en&t=585)
+• Storage: S3 (object storage and archival tiers including S3 Glacier), EBS (block storage for EC2), EFS (shared file storage), and FSx. [1] (https://www.youtube.com/watch?v=3dAAHKJEaB0&t=401), [2] (https://www.geeksforgeeks.org/cloud-computing/top-aws-services/)
+• Databases & Caching: RDS and Aurora (relational databases), DynamoDB (serverless NoSQL), and ElastiCache / MemoryDB (in-memory caching). [1] (https://www.youtube.com/watch?v=n28iOV_Y_tQ&t=11), [2] (https://www.geeksforgeeks.org/cloud-computing/top-aws-services/)
+• Networking & Delivery: VPC (isolated virtual networks), CloudFront (CDN), Route 53 (DNS), and Elastic Load Balancing (ELB / ALB). [1] (https://www.youtube.com/watch?v=OGYEXGy8ca4), [2] (https://www.geeksforgeeks.org/cloud-computing/top-aws-services/)
+• Security & Identity: IAM (access control), Cognito (user auth), WAF (web exploit/bot filtering), and Shield (DDoS protection). [1] (https://www.youtube.com/watch?v=OGYEXGy8ca4), [2] (https://www.geeksforgeeks.org/cloud-computing/top-aws-services/)
+• AI & Machine Learning: SageMaker AI (model building and deployment), Bedrock agents/models, plus custom silicon like Trainium. [1] (https://allcode.com/top-aws-services/), [2] (https://aws.amazon.com/)
+• Integration, Monitoring & Ops: SQS / SNS / EventBridge (queues, pub/sub, event routing), CloudWatch & CloudTrail (metrics, logs, audit trails), and Cost Explorer. [1] (https://www.geeksforgeeks.org/cloud-computing/introduction-to-amazon-web-services/), [2] (https://www.geeksforgeeks.org/cloud-computing/top-aws-services/), [3] (https://www.youtube.com/watch?v=n28iOV_Y_tQ&t=11)
+
+Accessing & Pricing Basics
+
+• Access: Manage resources via the AWS Management Console, AWS CLI, or SDKs. [1] (https://docs.aws.amazon.com/whitepapers/latest/aws-overview/amazon-web-services-cloud-platform.html)
+• Cost controls: Use the AWS Pricing & Savings Plans hub to estimate workloads, and pair Savings Plans or Reserved capacity with budgets/alerts for steady usage. [1] (https://aws.amazon.com/pricing/), [2] (https://www.geeksforgeeks.org/cloud-computing/introduction-to-amazon-web-services/)
+If you share what you're building (such as a web app, data pipeline, or AI agent) and your rough traffic or budget, I can recommend a minimal starter stack and explain how to check regional availability.
+Sponsored
+If you're looking to explore cloud solutions, you can check out the following AWS options.
+Amazon Web Services
+Amazon Web Services - 200+ Services On Paid Plan
+More Than 200 Services Including Amazon Bedrock & Up To $200 Credit 

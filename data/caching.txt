@@ -1,0 +1,26 @@
+. Trimming (send fewer tokens)
+
+Definition Reducing the tokens sent or generated per call without hurting answer quality.
+
+How it works
+
+Keep only the last N messages (sliding window).
+Summarize old turns into a short note.
+Shorten the system prompt, remove repeated instructions.
+Set max_tokens to cap output.
+In RAG, retrieve top-k small chunks, not whole documents.
+
+. Caching
+
+Definition Avoid paying full price for work already done. Two kinds.
+
+4a. Prompt caching (provider side) A repeated prefix (system prompt, long document) is billed at a reduced rate on later calls. Rules:
+
+Put stable content first, changing content last.
+Cache entries expire after a short time, and there is a minimum prefix length.
+Check usage for cache read vs write tokens.
+
+4b. Application cache (your side) Store the answer keyed by a hash of prompt + parameters. A hit costs zero tokens.
+Only safe for repeated, non-personalized questions.
+
+4c. Semantic cache Embed the query and reuse an answer if a past query is similar enough. Risk: a near-match can return a wrong answer. Set a high similarity threshold and monitor.

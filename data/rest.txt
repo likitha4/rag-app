@@ -1,0 +1,30 @@
+REST principles to say out loud: resources have URLs (/items/1), HTTP verbs express the action, the server is stateless, status codes carry meaning (201 created, 404 not found, 409 conflict), PUT and DELETE are idempotent (repeating them gives the same result), POST is not.
+
+• Client–Server separation: Keep UI/client concerns separate from data storage and backend logic so both can evolve independently.
+• Stateless: Every request must carry all the info the server needs to process it; the server shouldn't store client session state between requests.
+• Cacheable: Responses should explicitly or implicitly declare whether they can be cached (and for how long) to cut latency and server load.
+• Uniform interface: Use a consistent contract across the API—typically resource URIs, standard methods (GET, POST, PUT, PATCH, DELETE), self-descriptive messages (like media types/headers), representation-based manipulation, and hypermedia links (HATEOAS).
+• Layered system: Allow proxies, gateways, load balancers, or auth layers between client and origin server without the client needing to know.
+• Code on demand (optional): Let the server send executable code (such as JavaScript) for the client to run, trading away some decoupling for flexibility.
+
+Quick Reality Check in Practice
+
+• REST ≠ HTTP: Most REST APIs use HTTP, but simply slapping JSON over URLs like /getOrder?id=1001 doesn't make an API truly RESTful.
+• Everyday conventions: Plural noun endpoints (/orders/1001), accurate status codes (200, 201, 400, 404, 500), and Cache-Control headers keep teams aligned even when full HATEOAS is skipped.
+For a deeper walkthrough of constraints and URI conventions, check out GeeksforGeeks' REST API Architectural Constraints guide.
+Tell me what you're building or prepping for (such as an interview, new service, or API review) so I can tailor concrete examples, status-code rules, or trade-offs to your situation.
++5
+• 
+restfulapi.net
+REST API Tutorial: What is REST?
+#### REST does not require HTTP, but almost every REST API uses HTTP, and so does this article. * REST -> An architectural style, ...
+• 
+IBM
+What Is a REST API (RESTful API)? | IBM
+REST APIs: APIs conforming to representational state transfer (REST) architectural style (defined 2000 by Dr. Roy Fielding); also ...
+• 
+Wikipedia
+REST - Wikipedia
+REST (Representational State Transfer): Software architectural style defined in 2000 by Roy Fielding for distributed, Internet-sca...
+Show all
+               
