@@ -25,6 +25,7 @@ def rag_answer(question, k=3):
     r= client.chat.completions.create(
         model="qwen/qwen3.8-27b",
         max_tokens=300,
+        temperature=0,
         messages=[{"role":"system","content":"Answer only from the context. If it is not there, say you don't know "},
             {"role":"user","content":f"Context:\n{context}\n\nQuestion:{question}"}],
     )
