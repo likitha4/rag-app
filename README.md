@@ -37,14 +37,12 @@ The model name is set in `ask.py`. Check which models your Groq key can use befo
 
 | Metric | Result |
 |---|---|
-| Test cases | 11 |
-| Passed | 9 |
-| Avg best distance, answerable questions | 1.11 |
-| Avg best distance, out-of-scope questions | 1.76 |
+| Test cases | 12 |
+| Passed | 12 |
+| Avg best distance, answerable questions | 1.10 |
+| Avg best distance, out-of-scope questions | 1.82 |
 
-## Known limitation
 
-A single distance threshold can't perfectly separate answerable from out-of-scope questions. "How do I save money" (not in my data) scored 1.46, lower than the valid question "what is the status code for not found" (1.47), because my notes include cost-reduction content that is semantically close. A production version would add a reranker, hybrid search, or a scope-classification step. A vague question like "tell me about APIs" retrieved correct chunks, and its failure was a truncated answer from the `max_tokens` cap.
 
 ## Cost and safety notes
 - Token usage is printed on every call.
