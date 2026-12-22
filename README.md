@@ -55,3 +55,8 @@ The model name is set in `ask.py`. Check which models your Groq key can use befo
 - `index.py`: build the vector store
 - `ask.py`: retrieval, gate, and LLM answer
 - `eval.py`: test cases
+
+
+Run: uvicorn api:app --reload, with docs at /docs.
+Endpoints: GET /health and POST /answers, with an example request and response.
+Tests: pytest.
