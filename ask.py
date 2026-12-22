@@ -15,12 +15,12 @@ def retrieve(question, k=3):
     return col.query(query_texts=[question], n_results=k)
 
 
-def rag_answer(question, k=3):
+def answer_question(question, k=3):
     res= retrieve(question, k)
-    if min(res["distances"][0])>MAX_DISTANCE:
-        return REFUSAL
-    print("sources:",[m["source"] for m in res["metadatas"][0]])
-    print("distances:",[round(d,2) for d in res["distances"][0]])
+    sources=[m["source"] for m in res["metadatas"][0]]
+    best=min(res["distances"][0])
+    if best>MAX_DISTANCE:
+        return {"answer":REFUSAL,"sources":sources,"best_distance":best, "refused":True}
     context= "\n\n".join(res["documents"][0])
     r= client.chat.completions.create(
         model="qwen/qwen3.8-27b",
@@ -29,10 +29,13 @@ def rag_answer(question, k=3):
         messages=[{"role":"system","content":"Answer only from the context. If it is not there, say you don't know "},
             {"role":"user","content":f"Context:\n{context}\n\nQuestion:{question}"}],
     )
+    return {"answer":r.choices[0].message.content, "sources":sources, "best_distance":best, "refused":False}
 
-    print("tokens", r.usage.prompt_tokens, r.usage.completion_tokens)
-    return r.choices[0].message.content
-
+def rag_answer(question, k=3):
+    result= answer_question(question, k)
+    print("sources:",result["sources"])
+    print("best distance:",round(result["best_distance"],2))
+    return result["answer"]
 
 if __name__=="__main__":
     q=input("Question: ").strip()
